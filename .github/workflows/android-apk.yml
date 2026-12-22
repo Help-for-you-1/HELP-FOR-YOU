@@ -36,6 +36,12 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Download current HELP FOR YOU logo from Supabase Settings
+        run: |
+          curl --fail --location --retry 3 'https://bvyruwvvlubgqficjblq.supabase.co/storage/v1/object/public/hfy-assets/site-logo/logo-1790533076210.png' --output current-help-for-you-logo.png
+          file current-help-for-you-logo.png
+          test -s current-help-for-you-logo.png
+
       - name: Prepare web assets
         run: |
           mkdir www
@@ -52,7 +58,7 @@ jobs:
           npx cap init "HELP FOR YOU" "com.helpforyou.app" --web-dir=www
           npx cap add android
           mkdir -p resources
-          node -e "const s=require('sharp'); Promise.all([s('pwa-icon-512.svg').resize(1024,1024).png().toFile('resources/icon.png'),s('pwa-icon-512.svg').resize(1024,1024).png().toFile('resources/icon-foreground.png'),s({create:{width:1024,height:1024,channels:4,background:'#ffffff'}}).png().toFile('resources/icon-background.png')]).catch(e=>{console.error(e);process.exit(1)})"
+          node -e "const s=require('sharp'); Promise.all([s('current-help-for-you-logo.png').resize(1024,1024,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).png().toFile('resources/icon.png'),s('current-help-for-you-logo.png').resize(1024,1024,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).png().toFile('resources/icon-foreground.png'),s({create:{width:1024,height:1024,channels:4,background:'#ffffff'}}).png().toFile('resources/icon-background.png')]).catch(e=>{console.error(e);process.exit(1)})"
           npx capacitor-assets generate --android
           npx cap sync android
 
