@@ -52,7 +52,7 @@ jobs:
           npx cap init "HELP FOR YOU" "com.helpforyou.app" --web-dir=www
           npx cap add android
           mkdir -p resources
-          node -e "require('sharp')('pwa-icon-512.svg').resize(1024,1024).png().toFile('resources/icon-only.png')"
+          node -e "const s=require('sharp'); Promise.all([s('pwa-icon-512.svg').resize(1024,1024).png().toFile('resources/icon.png'),s('pwa-icon-512.svg').resize(1024,1024).png().toFile('resources/icon-foreground.png'),s({create:{width:1024,height:1024,channels:4,background:'#ffffff'}}).png().toFile('resources/icon-background.png')]).catch(e=>{console.error(e);process.exit(1)})"
           npx capacitor-assets generate --android
           npx cap sync android
 
