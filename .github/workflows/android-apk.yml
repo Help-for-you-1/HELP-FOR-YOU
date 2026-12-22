@@ -45,14 +45,14 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/android
-          npm install --save-dev @capacitor/cli @capacitor/assets
+          npm install --save-dev @capacitor/cli @capacitor/assets sharp
 
       - name: Configure Android app and launcher icon
         run: |
           npx cap init "HELP FOR YOU" "com.helpforyou.app" --web-dir=www
           npx cap add android
           mkdir -p resources
-          convert pwa-icon-512.png -resize 1024x1024 resources/icon-only.png
+          node -e "require('sharp')('pwa-icon-512.png').resize(1024,1024).png().toFile('resources/icon-only.png')"
           npx capacitor-assets generate --android
           npx cap sync android
 
