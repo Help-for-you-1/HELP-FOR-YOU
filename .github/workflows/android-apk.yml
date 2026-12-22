@@ -45,12 +45,15 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/android
-          npm install --save-dev @capacitor/cli
+          npm install --save-dev @capacitor/cli @capacitor/assets
 
-      - name: Configure Android app
+      - name: Configure Android app and launcher icon
         run: |
           npx cap init "HELP FOR YOU" "com.helpforyou.app" --web-dir=www
           npx cap add android
+          mkdir -p resources
+          convert pwa-icon-512.png -resize 1024x1024 resources/icon.png
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Build debug APK
